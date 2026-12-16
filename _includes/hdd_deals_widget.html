@@ -181,9 +181,27 @@
     var gridEl = document.getElementById('hdd-widget-grid');
     if (!gridEl) return;
 
+    function detectRegion() {
+      try {
+        var tz = Intl.DateTimeFormat().resolvedOptions().timeZone || '';
+        if (tz === 'Asia/Bangkok') return 'TH';
+        if (tz === 'Asia/Tokyo') return 'JP';
+        if (tz === 'Europe/London') return 'UK';
+        if (tz.indexOf('Europe/') === 0) return 'DE';
+        if (tz.indexOf('America/') === 0) return 'US';
+      } catch (e) {}
+      var lang = (navigator.language || '').toLowerCase();
+      if (lang.indexOf('th') === 0) return 'TH';
+      if (lang.indexOf('ja') === 0) return 'JP';
+      if (lang === 'en-gb') return 'UK';
+      return 'US';
+    }
+
     function formatPrice(offer) {
+      var symbols = { THB: '฿', USD: '$', JPY: '¥', GBP: '£', EUR: '€' };
       if (offer.price_local != null) {
-        return '฿' + Number(offer.price_local).toLocaleString('th-TH');
+        var sym = symbols[offer.currency] || (offer.currency ? offer.currency + ' ' : '');
+        return sym + Number(offer.price_local).toLocaleString('en-US');
       }
       if (offer.price_usd != null) {
         return '$' + Number(offer.price_usd).toFixed(2);
@@ -201,8 +219,11 @@
 
     function render(data) {
       var offers = (data && data.offers) ? data.offers : [];
-      var top = offers
-        .filter(function (o) { return o && o.in_stock && o.affiliate_url; })
+      var region = detectRegion();
+      var inStock = offers.filter(function (o) { return o && o.in_stock && o.affiliate_url; });
+      var regional = inStock.filter(function (o) { return o.region === region; });
+      var pool = regional.length ? regional : inStock;
+      var top = pool
         .sort(function (a, b) {
           return (a.price_per_tb_usd || 9999) - (b.price_per_tb_usd || 9999);
         })

@@ -14,6 +14,14 @@ site_nav_category: hdd
 
   <div class="hdd-controls">
     <input id="hdd-search" class="hdd-controls__search" type="search" placeholder="ค้นหารุ่น, ยี่ห้อ (เช่น Seagate, Exos, 20TB)..." aria-label="ค้นหาดีล HDD" />
+    <select id="hdd-region" class="hdd-controls__select" aria-label="กรองตามโซน">
+      <option value="">ทุกโซน (All)</option>
+      <option value="TH">TH (ไทย)</option>
+      <option value="US">US (สหรัฐฯ)</option>
+      <option value="JP">JP (ญี่ปุ่น)</option>
+      <option value="UK">UK (อังกฤษ)</option>
+      <option value="DE">DE (ยุโรป)</option>
+    </select>
     <select id="hdd-brand" class="hdd-controls__select" aria-label="กรองตามยี่ห้อ">
       <option value="">ทุกยี่ห้อ</option>
     </select>
@@ -211,6 +219,7 @@ site_nav_category: hdd
     var gridEl = document.getElementById('hdd-page-grid');
     var metaEl = document.getElementById('hdd-page-meta');
     var searchEl = document.getElementById('hdd-search');
+    var regionEl = document.getElementById('hdd-region');
     var brandEl = document.getElementById('hdd-brand');
     var techEl = document.getElementById('hdd-tech');
     var sortEl = document.getElementById('hdd-sort');
@@ -224,20 +233,42 @@ site_nav_category: hdd
         .replace(/"/g, '&quot;');
     }
 
+    function detectRegion() {
+      try {
+        var tz = Intl.DateTimeFormat().resolvedOptions().timeZone || '';
+        if (tz === 'Asia/Bangkok') return 'TH';
+        if (tz === 'Asia/Tokyo') return 'JP';
+        if (tz === 'Europe/London') return 'UK';
+        if (tz.indexOf('Europe/') === 0) return 'DE';
+        if (tz.indexOf('America/') === 0) return 'US';
+      } catch (e) {}
+      var lang = (navigator.language || '').toLowerCase();
+      if (lang.indexOf('th') === 0) return 'TH';
+      if (lang.indexOf('ja') === 0) return 'JP';
+      if (lang === 'en-gb') return 'UK';
+      return 'US';
+    }
+
     function formatPrice(o) {
-      if (o.price_local != null) return '฿' + Number(o.price_local).toLocaleString('th-TH');
+      var symbols = { THB: '฿', USD: '$', JPY: '¥', GBP: '£', EUR: '€' };
+      if (o.price_local != null) {
+        var sym = symbols[o.currency] || (o.currency ? o.currency + ' ' : '');
+        return sym + Number(o.price_local).toLocaleString('en-US');
+      }
       if (o.price_usd != null) return '$' + Number(o.price_usd).toFixed(2);
       return 'ดูราคา';
     }
 
     function renderList() {
       var q = (searchEl.value || '').trim().toLowerCase();
+      var region = regionEl.value;
       var brand = brandEl.value;
       var tech = techEl.value;
       var sort = sortEl.value;
 
       var filtered = allOffers.filter(function (o) {
         if (!o || !o.in_stock || !o.affiliate_url) return false;
+        if (region && o.region !== region) return false;
         if (brand && o.brand !== brand) return false;
         if (tech && o.recording_tech !== tech) return false;
         if (q) {
@@ -309,6 +340,7 @@ site_nav_category: hdd
 
         var updated = data.generated_at ? new Date(data.generated_at).toLocaleString('th-TH') : '';
         metaEl.textContent = 'ทั้งหมด ' + (data.total_offers || allOffers.length) + ' รายการ' + (updated ? ' • อัปเดตล่าสุด: ' + updated : '');
+        regionEl.value = detectRegion();
         renderList();
       })
       .catch(function () {
@@ -317,6 +349,7 @@ site_nav_category: hdd
       });
 
     searchEl.addEventListener('input', renderList);
+    regionEl.addEventListener('change', renderList);
     brandEl.addEventListener('change', renderList);
     techEl.addEventListener('change', renderList);
     sortEl.addEventListener('change', renderList);
