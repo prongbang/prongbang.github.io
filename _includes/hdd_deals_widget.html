@@ -1,0 +1,267 @@
+{% unless page.url == '/hdd/' or page.url == '/hdd/index.html' %}
+<section id="hdd-deals-widget" class="hdd-widget" aria-label="ดีล HDD แนะนำ">
+  <div class="hdd-widget__header">
+    <div class="hdd-widget__title-wrap">
+      <span class="hdd-widget__badge">HOT DEALS</span>
+      <h3 class="hdd-widget__title">ดีล HDD คุ้มสุดต่อ TB</h3>
+    </div>
+    <a class="hdd-widget__all-link" href="{{ site.baseurl }}/hdd/">ดูดีลทั้งหมด &rarr;</a>
+  </div>
+  <div id="hdd-widget-grid" class="hdd-widget__grid">
+    <div class="hdd-widget__skeleton"></div>
+    <div class="hdd-widget__skeleton"></div>
+    <div class="hdd-widget__skeleton"></div>
+  </div>
+</section>
+
+<style>
+  .hdd-widget {
+    max-width: 1080px;
+    margin: 28px auto 16px;
+    padding: 18px 20px;
+    background: #ffffff;
+    border: 1px solid #e5e7eb;
+    border-radius: 14px;
+    box-shadow: 0 4px 18px rgba(15, 23, 42, 0.05);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  }
+  .hdd-widget__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 14px;
+    flex-wrap: wrap;
+  }
+  .hdd-widget__title-wrap {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .hdd-widget__badge {
+    background: #ef4444;
+    color: #fff;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 3px 8px;
+    border-radius: 999px;
+    letter-spacing: 0.4px;
+  }
+  .hdd-widget__title {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 700;
+    color: #0f172a;
+  }
+  .hdd-widget__all-link {
+    font-size: 14px;
+    font-weight: 600;
+    color: #2563eb;
+    text-decoration: none;
+  }
+  .hdd-widget__all-link:hover {
+    text-decoration: underline;
+  }
+  .hdd-widget__grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+  }
+  .hdd-widget__card {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 14px;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    background: #f8fafc;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+  }
+  .hdd-widget__card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(15, 23, 42, 0.08);
+    background: #ffffff;
+  }
+  .hdd-widget__top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 6px;
+  }
+  .hdd-widget__cap {
+    background: #0f172a;
+    color: #fff;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 6px;
+  }
+  .hdd-widget__store {
+    font-size: 12px;
+    color: #64748b;
+    font-weight: 500;
+  }
+  .hdd-widget__model {
+    font-size: 15px;
+    font-weight: 700;
+    color: #0f172a;
+    margin: 0 0 6px;
+    line-height: 1.35;
+  }
+  .hdd-widget__specs {
+    font-size: 12px;
+    color: #475569;
+    margin-bottom: 10px;
+  }
+  .hdd-widget__bottom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-top: auto;
+    padding-top: 8px;
+    border-top: 1px solid #e2e8f0;
+  }
+  .hdd-widget__price {
+    font-size: 17px;
+    font-weight: 800;
+    color: #dc2626;
+  }
+  .hdd-widget__cta {
+    display: inline-block;
+    background: #2563eb;
+    color: #ffffff !important;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 7px 12px;
+    border-radius: 8px;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+  .hdd-widget__cta:hover {
+    background: #1d4ed8;
+  }
+  .hdd-widget__skeleton {
+    height: 130px;
+    border-radius: 10px;
+    background: linear-gradient(90deg, #f1f5f9 25%, #e2e8f0 50%, #f1f5f9 75%);
+    background-size: 200% 100%;
+    animation: hdd-shimmer 1.2s infinite;
+  }
+  @keyframes hdd-shimmer {
+    0% { background-position: 200% 0; }
+    100% { background-position: -200% 0; }
+  }
+  @media (max-width: 768px) {
+    .hdd-widget {
+      margin: 20px 12px 12px;
+      padding: 14px;
+    }
+    .hdd-widget__grid {
+      display: flex;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      gap: 12px;
+      padding-bottom: 6px;
+    }
+    .hdd-widget__card,
+    .hdd-widget__skeleton {
+      flex: 0 0 82%;
+      scroll-snap-align: start;
+    }
+  }
+</style>
+
+<script>
+  (function () {
+    var API_URL = 'https://inteniquetic.com/api/hdd-deals';
+    var CACHE_KEY = 'hdd_deals_cache_v1';
+    var CACHE_TTL_MS = 5 * 60 * 1000;
+    var gridEl = document.getElementById('hdd-widget-grid');
+    if (!gridEl) return;
+
+    function formatPrice(offer) {
+      if (offer.price_local != null) {
+        return '฿' + Number(offer.price_local).toLocaleString('th-TH');
+      }
+      if (offer.price_usd != null) {
+        return '$' + Number(offer.price_usd).toFixed(2);
+      }
+      return 'ดูราคา';
+    }
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function render(data) {
+      var offers = (data && data.offers) ? data.offers : [];
+      var top = offers
+        .filter(function (o) { return o && o.in_stock && o.affiliate_url; })
+        .sort(function (a, b) {
+          return (a.price_per_tb_usd || 9999) - (b.price_per_tb_usd || 9999);
+        })
+        .slice(0, 3);
+
+      if (!top.length) {
+        document.getElementById('hdd-deals-widget').style.display = 'none';
+        return;
+      }
+
+      gridEl.innerHTML = top.map(function (o) {
+        var specs = [o.recording_tech, o.speed_spec, o.warranty_years ? (o.warranty_years + 'Y') : '']
+          .filter(Boolean)
+          .join(' • ');
+        return (
+          '<article class="hdd-widget__card">' +
+            '<div>' +
+              '<div class="hdd-widget__top">' +
+                '<span class="hdd-widget__cap">' + escapeHtml(o.capacity_tb) + ' TB</span>' +
+                '<span class="hdd-widget__store">' + escapeHtml(o.store_name || '') + '</span>' +
+              '</div>' +
+              '<h4 class="hdd-widget__model">' + escapeHtml(o.brand + ' ' + o.model) + '</h4>' +
+              '<div class="hdd-widget__specs">' + escapeHtml(specs) + '</div>' +
+            '</div>' +
+            '<div class="hdd-widget__bottom">' +
+              '<span class="hdd-widget__price">' + escapeHtml(formatPrice(o)) + '</span>' +
+              '<a class="hdd-widget__cta" href="' + escapeHtml(o.affiliate_url) + '" target="_blank" rel="noopener noreferrer">ซื้อเลย</a>' +
+            '</div>' +
+          '</article>'
+        );
+      }).join('');
+    }
+
+    try {
+      var cached = sessionStorage.getItem(CACHE_KEY);
+      if (cached) {
+        var parsed = JSON.parse(cached);
+        if (parsed && (Date.now() - parsed.ts < CACHE_TTL_MS)) {
+          render(parsed.data);
+          return;
+        }
+      }
+    } catch (e) {}
+
+    fetch(API_URL)
+      .then(function (res) {
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        return res.json();
+      })
+      .then(function (data) {
+        try {
+          sessionStorage.setItem(CACHE_KEY, JSON.stringify({ ts: Date.now(), data: data }));
+        } catch (e) {}
+        render(data);
+      })
+      .catch(function () {
+        var widget = document.getElementById('hdd-deals-widget');
+        if (widget) widget.style.display = 'none';
+      });
+  })();
+</script>
+{% endunless %}

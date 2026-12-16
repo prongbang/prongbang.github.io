@@ -1,0 +1,324 @@
+---
+layout: default
+title: HDD Deals — รวมดีล Hard Disk คุ้มสุดต่อ TB
+permalink: /hdd/
+site_nav_category: hdd
+---
+
+<section class="hdd-page">
+  <header class="hdd-page__hero">
+    <h1 class="hdd-page__title">HDD Deals</h1>
+    <p class="hdd-page__subtitle">รวมดีล Hard Disk อัปเดตจาก <a href="https://inteniquetic.com/hdd" target="_blank" rel="noopener noreferrer">inteniquetic.com/hdd</a> เปรียบเทียบราคาต่อ TB ได้ทันที</p>
+    <div id="hdd-page-meta" class="hdd-page__meta">กำลังโหลดข้อมูลดีล...</div>
+  </header>
+
+  <div class="hdd-controls">
+    <input id="hdd-search" class="hdd-controls__search" type="search" placeholder="ค้นหารุ่น, ยี่ห้อ (เช่น Seagate, Exos, 20TB)..." aria-label="ค้นหาดีล HDD" />
+    <select id="hdd-brand" class="hdd-controls__select" aria-label="กรองตามยี่ห้อ">
+      <option value="">ทุกยี่ห้อ</option>
+    </select>
+    <select id="hdd-tech" class="hdd-controls__select" aria-label="กรองตามเทคโนโลยี">
+      <option value="">ทุกเทคโนโลยี (CMR/SMR)</option>
+      <option value="CMR">CMR</option>
+      <option value="SMR">SMR</option>
+    </select>
+    <select id="hdd-sort" class="hdd-controls__select" aria-label="เรียงลำดับ">
+      <option value="per_tb">ราคาต่อ TB ถูกสุด</option>
+      <option value="price_asc">ราคาต่ำ - สูง</option>
+      <option value="cap_desc">ความจุมาก - น้อย</option>
+    </select>
+  </div>
+
+  <div id="hdd-page-grid" class="hdd-grid">
+    <div class="hdd-card hdd-card--skeleton"></div>
+    <div class="hdd-card hdd-card--skeleton"></div>
+    <div class="hdd-card hdd-card--skeleton"></div>
+    <div class="hdd-card hdd-card--skeleton"></div>
+    <div class="hdd-card hdd-card--skeleton"></div>
+    <div class="hdd-card hdd-card--skeleton"></div>
+  </div>
+</section>
+
+<style>
+  .hdd-page {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 28px 16px 48px;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  }
+  .hdd-page__hero {
+    margin-bottom: 20px;
+  }
+  .hdd-page__title {
+    margin: 0 0 6px;
+    font-size: 28px;
+    font-weight: 800;
+    color: #0f172a;
+  }
+  .hdd-page__subtitle {
+    margin: 0 0 8px;
+    font-size: 15px;
+    color: #475569;
+  }
+  .hdd-page__meta {
+    font-size: 13px;
+    color: #64748b;
+  }
+  .hdd-controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 20px;
+  }
+  .hdd-controls__search {
+    flex: 1 1 240px;
+    padding: 10px 14px;
+    border: 1px solid #cbd5e1;
+    border-radius: 10px;
+    font-size: 14px;
+    background: #fff;
+  }
+  .hdd-controls__select {
+    padding: 10px 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 10px;
+    font-size: 14px;
+    background: #fff;
+    color: #0f172a;
+  }
+  .hdd-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+  }
+  .hdd-card {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 16px;
+    background: #fff;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+  }
+  .hdd-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(15, 23, 42, 0.08);
+  }
+  .hdd-card__top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 8px;
+  }
+  .hdd-card__cap {
+    background: #0f172a;
+    color: #fff;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 3px 9px;
+    border-radius: 6px;
+  }
+  .hdd-card__store {
+    font-size: 12px;
+    color: #64748b;
+    font-weight: 600;
+  }
+  .hdd-card__title {
+    margin: 0 0 8px;
+    font-size: 16px;
+    font-weight: 700;
+    color: #0f172a;
+    line-height: 1.35;
+  }
+  .hdd-card__chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 10px;
+  }
+  .hdd-card__chip {
+    font-size: 11px;
+    color: #334155;
+    background: #f1f5f9;
+    padding: 3px 8px;
+    border-radius: 999px;
+  }
+  .hdd-card__highlight {
+    font-size: 13px;
+    color: #475569;
+    margin-bottom: 12px;
+    line-height: 1.45;
+  }
+  .hdd-card__footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding-top: 10px;
+    border-top: 1px solid #e2e8f0;
+  }
+  .hdd-card__price-wrap {
+    display: flex;
+    flex-direction: column;
+  }
+  .hdd-card__price {
+    font-size: 18px;
+    font-weight: 800;
+    color: #dc2626;
+  }
+  .hdd-card__per-tb {
+    font-size: 11px;
+    color: #64748b;
+  }
+  .hdd-card__cta {
+    display: inline-block;
+    background: #2563eb;
+    color: #fff !important;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 8px 14px;
+    border-radius: 8px;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+  .hdd-card__cta:hover {
+    background: #1d4ed8;
+  }
+  .hdd-card--skeleton {
+    height: 190px;
+    background: linear-gradient(90deg, #f1f5f9 25%, #e2e8f0 50%, #f1f5f9 75%);
+    background-size: 200% 100%;
+    animation: hdd-page-shimmer 1.2s infinite;
+  }
+  @keyframes hdd-page-shimmer {
+    0% { background-position: 200% 0; }
+    100% { background-position: -200% 0; }
+  }
+  @media (max-width: 960px) {
+    .hdd-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (max-width: 640px) {
+    .hdd-grid { grid-template-columns: 1fr; }
+  }
+</style>
+
+<script>
+  (function () {
+    var API_URL = 'https://inteniquetic.com/api/hdd-deals';
+    var gridEl = document.getElementById('hdd-page-grid');
+    var metaEl = document.getElementById('hdd-page-meta');
+    var searchEl = document.getElementById('hdd-search');
+    var brandEl = document.getElementById('hdd-brand');
+    var techEl = document.getElementById('hdd-tech');
+    var sortEl = document.getElementById('hdd-sort');
+    var allOffers = [];
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function formatPrice(o) {
+      if (o.price_local != null) return '฿' + Number(o.price_local).toLocaleString('th-TH');
+      if (o.price_usd != null) return '$' + Number(o.price_usd).toFixed(2);
+      return 'ดูราคา';
+    }
+
+    function renderList() {
+      var q = (searchEl.value || '').trim().toLowerCase();
+      var brand = brandEl.value;
+      var tech = techEl.value;
+      var sort = sortEl.value;
+
+      var filtered = allOffers.filter(function (o) {
+        if (!o || !o.in_stock || !o.affiliate_url) return false;
+        if (brand && o.brand !== brand) return false;
+        if (tech && o.recording_tech !== tech) return false;
+        if (q) {
+          var hay = ((o.brand || '') + ' ' + (o.model || '') + ' ' + (o.capacity_tb || '') + 'tb').toLowerCase();
+          if (hay.indexOf(q) === -1) return false;
+        }
+        return true;
+      });
+
+      filtered.sort(function (a, b) {
+        if (sort === 'price_asc') return (a.price_usd || 99999) - (b.price_usd || 99999);
+        if (sort === 'cap_desc') return (b.capacity_tb || 0) - (a.capacity_tb || 0);
+        return (a.price_per_tb_usd || 99999) - (b.price_per_tb_usd || 99999);
+      });
+
+      if (!filtered.length) {
+        gridEl.innerHTML = '<p style="grid-column:1/-1;color:#64748b;">ไม่พบรายการที่ตรงกับเงื่อนไข</p>';
+        return;
+      }
+
+      gridEl.innerHTML = filtered.map(function (o) {
+        var chips = [o.recording_tech, o.speed_spec, o.form_factor, o.warranty_years ? ('ประกัน ' + o.warranty_years + ' ปี') : '']
+          .filter(Boolean)
+          .map(function (c) { return '<span class="hdd-card__chip">' + escapeHtml(c) + '</span>'; })
+          .join('');
+
+        var perTb = o.price_per_tb_usd ? ('~$' + Number(o.price_per_tb_usd).toFixed(2) + '/TB') : '';
+
+        return (
+          '<article class="hdd-card">' +
+            '<div>' +
+              '<div class="hdd-card__top">' +
+                '<span class="hdd-card__cap">' + escapeHtml(o.capacity_tb) + ' TB</span>' +
+                '<span class="hdd-card__store">' + escapeHtml(o.store_name || '') + '</span>' +
+              '</div>' +
+              '<h2 class="hdd-card__title">' + escapeHtml(o.brand + ' ' + o.model) + '</h2>' +
+              '<div class="hdd-card__chips">' + chips + '</div>' +
+              (o.highlight_th ? '<p class="hdd-card__highlight">' + escapeHtml(o.highlight_th) + '</p>' : '') +
+            '</div>' +
+            '<div class="hdd-card__footer">' +
+              '<div class="hdd-card__price-wrap">' +
+                '<span class="hdd-card__price">' + escapeHtml(formatPrice(o)) + '</span>' +
+                (perTb ? '<span class="hdd-card__per-tb">' + escapeHtml(perTb) + '</span>' : '') +
+              '</div>' +
+              '<a class="hdd-card__cta" href="' + escapeHtml(o.affiliate_url) + '" target="_blank" rel="noopener noreferrer">ดูดีล / ซื้อเลย</a>' +
+            '</div>' +
+          '</article>'
+        );
+      }).join('');
+    }
+
+    fetch(API_URL)
+      .then(function (res) {
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        return res.json();
+      })
+      .then(function (data) {
+        allOffers = (data && data.offers) ? data.offers : [];
+        var brands = {};
+        allOffers.forEach(function (o) {
+          if (o && o.brand) brands[o.brand] = true;
+        });
+        Object.keys(brands).sort().forEach(function (b) {
+          var opt = document.createElement('option');
+          opt.value = b;
+          opt.textContent = b;
+          brandEl.appendChild(opt);
+        });
+
+        var updated = data.generated_at ? new Date(data.generated_at).toLocaleString('th-TH') : '';
+        metaEl.textContent = 'ทั้งหมด ' + (data.total_offers || allOffers.length) + ' รายการ' + (updated ? ' • อัปเดตล่าสุด: ' + updated : '');
+        renderList();
+      })
+      .catch(function () {
+        metaEl.textContent = 'ไม่สามารถโหลดข้อมูลดีลได้ในขณะนี้';
+        gridEl.innerHTML = '';
+      });
+
+    searchEl.addEventListener('input', renderList);
+    brandEl.addEventListener('change', renderList);
+    techEl.addEventListener('change', renderList);
+    sortEl.addEventListener('change', renderList);
+  })();
+</script>
