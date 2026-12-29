@@ -7,3 +7,8 @@ README.md
 .DS_Store
 .idea/
 .vscode
+*.mp4
+*.mov
+*.webm
+*.mkv
+*.license.json
